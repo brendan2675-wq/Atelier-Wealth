@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Buying Process Knowledge - Alaya Framework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #333;
+            --accent-color: #007bff;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Wrapper */
+        .hero-wrapper {
+            position: relative;
+            background-image: url('new background hero.png');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-attachment: local;
+        }
+
+        .hero-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            padding: 0;
+            z-index: 1;
+        }
+
+        .header .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo {
+            height: 126px;
+            width: auto;
+            max-width: none;
+            margin-left: -100px;
+            image-rendering: auto;
+            -ms-interpolation-mode: bicubic;
+            object-fit: contain;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            will-change: transform;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Profile Hero Section */
+        .profile-hero {
+            padding: 1rem 0 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-hero-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-hero-content {
+            display: flex;
+            flex-direction: column;
+            margin-left: -100px;
+        }
+
+        .profile-image-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 0;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            display: block;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: optimizeQuality;
+            -ms-interpolation-mode: bicubic;
+            image-rendering: auto;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .profile-hero h1 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 50px;
+            margin-bottom: 1.5rem;
+            margin-left: -100px;
+            color: #f5f5f5;
+            line-height: 1.2;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .intro-text {
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #f5f5f5;
+            margin: 0;
+            text-align: left;
+            padding: 0;
+        }
+
+        .intro-text p {
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-text p:last-of-type {
+            margin-bottom: 0.4rem;
+        }
+
+        .intro-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0.75rem 0;
+        }
+
+        .intro-text ul li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #f5f5f5;
+        }
+
+        .intro-text ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #f5f5f5;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .intro-text strong {
+            font-weight: 600;
+        }
+
+        .call-button {
+            display: inline-block;
+            background: #EF6622;
+            color: #f5f5f5;
+            padding: 0.7rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            margin-top: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(239,102,34,0.3);
+        }
+
+        .call-button:hover {
+            background: #d45a1e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239,102,34,0.4);
+        }
+
+        .cv-button {
+            display: inline-block;
+            background: #EF6622;
+            color: #f5f5f5;
+            padding: 0.7rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(239,102,34,0.3);
+        }
+
+        .cv-button:hover {
+            background: #d45a1e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(239,102,34,0.4);
+        }
+
+        .phone-button {
+            display: inline-block;
+            background: #ffffff;
+            color: #2d3c83;
+            padding: 0.7rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #EF6622;
+        }
+
+        .phone-button:hover {
+            background: #EF6622;
+            color: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        /* Main Sections */
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Property Acquisition Approach Section */
+        .property-acquisition-section {
+            padding: 3rem 0 2rem;
+        }
+
+        .property-acquisition-section h2 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 50px;
+            margin-bottom: 0;
+            margin-left: -100px;
+            color: #06243e;
+            line-height: 1.2;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Three Column Layout */
+        .three-column-section {
+            padding: 3rem 0;
+        }
+
+        .three-column-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .column-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .column-section:first-child {
+            margin-left: -100px;
+        }
+
+        .column-section:first-child .section-header h2,
+        .column-section:first-child .section-subtitle,
+        .column-section:first-child .accordion-header h3,
+        .column-section:first-child .accordion-content,
+        .column-section:first-child .accordion-content ul li,
+        .column-section:first-child .accordion-content table th,
+        .column-section:first-child .accordion-content table td {
+            color: #06243e;
+        }
+
+        .column-section:nth-child(2) {
+            margin-left: -50px;
+        }
+
+        .column-section .section-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+
+        .macro-icon,
+        .micro-icon,
+        .asset-icon {
+            width: auto;
+            height: 60px;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .column-section .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .column-section .accordion-container {
+            max-width: 100%;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .column-section .accordion-item {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .column-section .accordion-header {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .column-section .accordion-content {
+            text-align: left;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .column-section .accordion-content table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        /* Learnings Section - Alaya Style */
+        #learnings {
+            background: #2D3C83 !important;
+            padding: 4rem 0;
+            color: #FFFFFF;
+        }
+
+        #learnings .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: start;
+            padding-left: 0 !important;
+        }
+
+        #learnings .section-header {
+            margin-bottom: 0;
+            text-align: left;
+            position: sticky;
+            top: 2rem;
+            padding-left: 0 !important;
+        }
+
+        #learnings .section-header h2 {
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.3;
+        }
+
+        #learnings .section-subtitle {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            color: #FFFFFF;
+        }
+
+        #learnings .brain-icon {
+            width: 300px;
+            height: auto;
+            margin-top: 2rem;
+            margin-left: 0;
+            display: block;
+        }
+
+        #learnings .accordion-container {
+            max-width: none;
+            margin: 0;
+        }
+
+        /* Accordions inside Learnings: backgrounds, borders, text */
+        #learnings .accordion-item {
+            background: #2D3C83;
+            border: 1px solid #FFFFFF;
+            border-radius: 8px;
+        }
+
+        #learnings .accordion-header {
+            background: #2D3C83;
+        }
+
+        #learnings .accordion-header:hover {
+            background: #2D3C83;
+        }
+
+        #learnings .accordion-header h3 {
+            color: #FFFFFF;
+        }
+
+        #learnings .accordion-icon {
+            color: #FFFFFF;
+        }
+
+        #learnings .accordion-content {
+            background: #2D3C83;
+        }
+
+        #learnings .accordion-content ul li {
+            color: #FFFFFF;
+        }
+
+        #learnings .accordion-content ul li:before {
+            color: #FFFFFF;
+        }
+
+        /* Accordion Styles */
+        .accordion-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .accordion-section-header {
+            padding: 1.5rem 0 0.5rem;
+            margin-top: 2rem;
+            border-top: 2px solid var(--border-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .accordion-section-header:first-of-type {
+            margin-top: 0;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            transition: background 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: var(--light-bg);
+        }
+
+        .accordion-header h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            color: #EF6622;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--light-bg);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+        }
+
+        .accordion-content-inner {
+            padding: 1.5rem;
+        }
+
+        .accordion-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .accordion-content ul li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--secondary-color);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .accordion-content ul li:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-content ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .accordion-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .accordion-content table thead {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .accordion-content table th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .accordion-content table td {
+            padding: 0.75rem 1rem;
+            color: var(--secondary-color);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .accordion-content table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .accordion-content table tbody tr:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 4rem 0;
+        }
+
+        .tips-section h2 {
+            color: var(--white);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.2rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .tip-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tip-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .tip-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-logo {
+                height: 95px;
+                max-width: none;
+                margin-left: -50px;
+            }
+
+            .header .phone-button {
+                padding: 0.525rem 1.5rem;
+                font-size: 14px;
+                margin-right: 0.5rem;
+            }
+
+            .header .call-button {
+                padding: 0.525rem 1.5rem;
+                font-size: 14px;
+            }
+
+            .profile-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .profile-hero-content {
+                margin-left: 0;
+            }
+
+            .profile-hero h1 {
+                font-size: 36px;
+                text-align: left;
+                margin-left: 0;
+            }
+
+            .property-acquisition-section h2 {
+                font-size: 36px;
+                margin-left: 0;
+            }
+
+            .intro-text {
+                text-align: center;
+            }
+
+            .profile-image-wrapper {
+                align-items: center;
+            }
+
+            .profile-image {
+                margin: 0 auto;
+                max-width: 196px;
+            }
+
+            .cv-button {
+                padding: 0.525rem 1.5rem;
+                font-size: 14px;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .accordion-header h3 {
+                font-size: 1.1rem;
+            }
+
+            #learnings .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            #learnings .section-header {
+                position: static;
+                text-align: center;
+            }
+
+            .three-column-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .column-section:first-child {
+                margin-left: 0;
+            }
+
+            .column-section:nth-child(2) {
+                margin-left: 0;
+            }
+
+            .column-section .section-header {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <img src="New Logo 1.png" alt="Logo" class="header-logo">
+                <div class="header-buttons">
+                    <a href="tel:+61400804624" class="phone-button">+61400804624</a>
+                    <a href="mailto:brendan2675@gmail.com" class="call-button">Get in touch</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Hero Section -->
+        <section class="profile-hero">
+            <div class="container">
+                <h1>Researcher turned property-savvy broker</h1>
+                <div class="profile-hero-grid">
+                    <div class="profile-hero-content">
+                        <div class="intro-text">
+                            <p>I've built a 4-property investment portfolio on a regular PAYG income through data-driven analysis and insights from experts like yourself at Atelier Wealth. This experience gives me intimate understanding of the client journey, from analysing serviceability and optimising loan structures to identifying opportunities that maximize borrowing capacity. My analytical approach mirrors the rigorous frameworks from my research career, where I've translated complex data into measurable outcomes. Now I'm ready to channel that precision into helping clients achieve their property goals.</p>
+                            
+                            <p><strong>What I'll bring to Atelier from my work experience:</strong></p>
+                            
+                            <ul>
+                                <li><strong>Customer insights expertise</strong> - deep commitment to understanding client needs and delivering outcomes that improve lives</li>
+                                <li><strong>Strategic guidance</strong> - proven ability to navigate complex decisions and guide stakeholders through major transformations</li>
+                                <li><strong>Analytical precision</strong> - meticulous attention to detail, enthusiasm for numbers, and ability to spot opportunities others miss</li>
+                                <li><strong>Clear communication</strong> - translate complex lending policies and loan structures into actionable guidance</li>
+                                <li><strong>Long-term partnerships</strong> - building lasting relationships where I celebrate each milestone as clients grow their portfolios</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="profile-image-wrapper">
+                        <img src="profile picture.png" alt="Profile" class="profile-image" id="profileImage">
+                        <a href="Brendan SmithCV25 - Atelier.pdf" download class="cv-button">View my CV</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Property Acquisition Approach Section -->
+    <section class="property-acquisition-section">
+        <div class="container">
+            <h2>My property acquisition approach</h2>
+        </div>
+    </section>
+
+    <!-- THREE COLUMN SECTION: MACRO, MICRO, ASSET -->
+    <section class="three-column-section">
+        <div class="container">
+            <div class="three-column-container">
+                <!-- THE MACRO COLUMN -->
+                <div class="column-section">
+                    <div class="section-header">
+                        <img src="macro.png" alt="Macro" class="macro-icon">
+                        <h2>The Macro</h2>
+                        <p class="section-subtitle">Sources I use to understand macro</p>
+                    </div>
+
+                    <div class="accordion-container">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Demographics</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Report / Metrics</th>
+                                        <th>Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Population Projections</td>
+                                        <td>Centre for Population Projections</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Net Overseas Migration</td>
+                                        <td>ABS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Regional Migration</td>
+                                        <td>RAI & CBA</td>
+                                    </tr>
+                                    <tr>
+                                        <td>International Visitors</td>
+                                        <td>ABS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Overseas Arrivals and Departures</td>
+                                        <td>ABS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Household and family projections</td>
+                                        <td>ABS</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Economic Activity</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Report / Metrics</th>
+                                        <th>Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>GDP Growth</td>
+                                        <td>NAB Australian Economic Update</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Unemployment Rate</td>
+                                        <td>ABS Labor Force; Jobs and Skills Australia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Activity Infrastructure Investment</td>
+                                        <td>Infrastructure Australia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Index of Commodity Prices</td>
+                                        <td>RBA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Finances</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Report / Metrics</th>
+                                        <th>Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cash Rate</td>
+                                        <td>Reserve Bank of Australia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Household Income, Household Saving Ratio, ABS Wage Price Index</td>
+                                        <td>ABS</td>
+                                    </tr>
+                                    <tr>
+                                        <td>New Loan Commitments, Bank Delinquency Rate</td>
+                                        <td>ABS lending indicators</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthly Housing Chart Pack</td>
+                                        <td>Cotality</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Confidence</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Report / Metrics</th>
+                                        <th>Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Consumer Sentiment Index</td>
+                                        <td>Westpac-Melbourne Institute Consumer Confidence Index</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+                <!-- THE MICRO COLUMN -->
+                <div class="column-section">
+                    <div class="section-header">
+                        <img src="micro.png" alt="Micro" class="micro-icon">
+                        <h2>The Micro</h2>
+                        <p class="section-subtitle">Micro is where the money is made</p>
+                    </div>
+
+                    <div class="accordion-container">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Research Tools and Sources</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>HTAG</li>
+                                <li>DSR / SuburbData</li>
+                                <li>Suburbs Finder</li>
+                                <li>Forecast ID</li>
+                                <li>Economy ID</li>
+                                <li>SQM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Supply side metrics</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Stock on Market</li>
+                                <li>Inventory</li>
+                                <li>Building Approvals</li>
+                                <li>Hold Periods</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Demand Side metrics</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Last year's growth rate</li>
+                                <li>Days on Market</li>
+                                <li>Days on Market reduction</li>
+                                <li>Vacancy Rate</li>
+                                <li>Price change</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Other metrics</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Auction Clearance Rates</li>
+                                <li>Online Search Interest</li>
+                                <li>Rental Price Trends</li>
+                                <li>Rental Yield Analysis</li>
+                                <li>Median Sales Price / Typical Price</li>
+                                <li>Sales Volume</li>
+                                <li>Vendor Discounting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+
+                <!-- THE ASSET COLUMN -->
+                <div class="column-section">
+                    <div class="section-header">
+                        <img src="asset.png" alt="Asset" class="asset-icon">
+                        <h2>The Asset</h2>
+                        <p class="section-subtitle">Find the right asset</p>
+                    </div>
+
+                    <div class="accordion-container">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Property Analysis Tools</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Archistar AI for Overlays i.e. Bushfire, Flood, Heritage, School overlay, easements</li>
+                                <li>Walkscore - Shop and Transport Proximity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Comparables Analysis</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>RP Data Research</li>
+                                <li>Pricefinders Data</li>
+                                <li>Suburb Street Analysis (busy/quiet)</li>
+                                <li>Size of the Land Comparison</li>
+                                <li>Condition of House Assessment</li>
+                                <li>Size of House Comparison</li>
+                                <li>Design and Layout Evaluation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Deal-killers</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Main Roads Proximity</li>
+                                <li>Housing Commission > 20%</li>
+                                <li>Big Renovations Required</li>
+                                <li>Backing onto Rail Tracks</li>
+                                <li>Powerlines Nearby</li>
+                                <li>Proximity to Industrial Areas</li>
+                                <li>Cemeteries Nearby</li>
+                                <li>Weird or Odd Size Blocks</li>
+                                <li>Multiple Extremely Small Bedrooms</li>
+                                <li>Bus Stop Outside House</li>
+                                <li>Busy Road Adjacency</li>
+                                <li>Roundabout Proximity</li>
+                                <li>Directly Facing Schools</li>
+                                <li>Highways Nearby</li>
+                                <li>Energy Substations</li>
+                                <li>Major or Unapproved Renovations</li>
+                                <li>Swimming Pools (maintenance consideration)</li>
+                                <li>Land Size Assessment (Land size under 375m²)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Questions I ask the agent</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Are you entertaining offers before auction?</li>
+                                <li>Do you have any listings where the vendor didn't want to pay VPA (Vendor Paid advertising)?</li>
+                                <li>To find out the reserve, go with a range (is it above, is it below?)</li>
+                                <li>Will anything come up with the Building and Pest?</li>
+                                <li>What's the payout figure on the loan?</li>
+                                <li>What is the lowest they are willing to accept?</li>
+                                <li>What is the sales process? (e.g. blind auction for regional markets)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNINGS SECTION -->
+    <section class="section" id="learnings">
+        <div class="container">
+            <div class="section-header">
+                <h2>Atelier Wealth Principles combined with my portfolio building approach</h2>
+                <img src="new brain.png" alt="Brain icon" class="brain-icon">
+            </div>
+
+            <div class="accordion-container">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Proactive Portfolio Stewardship</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Review every client's loans every 6-12 months to ensure interest rates remain sharp and competitive</li>
+                                <li>Proactively identify refinancing opportunities, rate improvements, and portfolio growth potential—don't wait for clients to reach out</li>
+                                <li>Provide comprehensive post-settlement support that extends far beyond loan approval</li>
+                                <li>Maintain accurate, up-to-date records of all client properties, loans, and financial circumstances for meaningful modelling</li>
+                                <li>Shift from static PDF reports to dynamic, digital client experiences that allow real-time interaction and updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Creative Financing & Extensive Lender Knowledge</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Leverage relationships with 27+ lenders rather than choosing the most convenient option</li>
+                                <li>Match clients with lenders whose specific policies best suit their unique circumstances and portfolio goals</li>
+                                <li>Structure loans strategically to preserve future borrowing capacity (e.g., interest-only periods, offset accounts, split loans)</li>
+                                <li>Use advanced scenario modelling to plan for multiple purchases, cashflow management, and different market conditions</li>
+                                <li>Apply deep knowledge of different lenders' policies to find the right fit—never play favourites or choose the easiest option</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Rigorous Valuation Management</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Recommend periodic property revaluations to unlock hidden equity and improve borrowing capacity</li>
+                                <li>Maintain accurate, current property values and loan details for better borrowing capacity assessments</li>
+                                <li>Leverage data integration and automation platforms for more accurate and timely valuation insights</li>
+                                <li>Use updated valuations proactively to identify refinancing opportunities that increase serviceability</li>
+                                <li>Help clients gather accurate property, financial, and valuation data essential for strategic planning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Determined Advocacy & Exceptional Approval Rates</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Achieve industry-leading loan approval rates through deep understanding of bank policies and strong lender relationships (targeting <1% decline rates vs. 40% industry rejection rates)</li>
+                                <li>Persist when initial lending applications face obstacles—leverage extensive lender network to find solutions</li>
+                                <li>Facilitate collaboration between clients, accountants, and other professionals to ensure all stakeholders are aligned</li>
+                                <li>Prepare comprehensive, bank-ready documentation that strengthens applications before submission</li>
+                                <li>Act as the central point for financial advice, connecting clients with relevant experts when needed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>The 4 C's: Care, Choice, Communication & Consistency</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Care: Always ask "would we want to be our own mortgage broker?" to ensure the highest service standards</li>
+                                <li>Choice: Provide genuine options from extensive lender panel, not just convenient solutions</li>
+                                <li>Communication: Maintain transparent, regular contact throughout the client journey and beyond settlement</li>
+                                <li>Consistency: Deliver reliable, high-quality service through systematic portfolio reviews and proactive outreach</li>
+                                <li>Use data-driven scenario modelling to help clients set realistic goals, then create consistent roadmaps to achieve them</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Broker application | Prepared for Atelier</p>
+        </div>
+    </footer>
+
+    <script>
+        // Wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Accordion functionality
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all accordions
+                    document.querySelectorAll('.accordion-item').forEach(accItem => {
+                        accItem.classList.remove('active');
+                    });
+                    
+                    // Open clicked accordion if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Handle image load error - show placeholder if image not found
+            const profileImage = document.getElementById('profileImage');
+            if (profileImage) {
+                profileImage.addEventListener('error', function() {
+                    console.log('Profile image not found. Please add your profile picture as "profile picture.png" in the same folder.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
