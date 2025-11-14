@@ -68,21 +68,25 @@
         .header .container {
             position: relative;
             z-index: 1;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1.8fr 0.8fr;
             align-items: center;
-            justify-content: space-between;
+            gap: 1.5rem;
         }
 
         .header-buttons {
             display: flex;
             align-items: center;
+            gap: 1rem;
+            justify-self: end;
         }
 
         .header-logo {
             height: 126px;
             width: auto;
             max-width: none;
-            margin-left: -100px;
+            margin-left: 0;
+            justify-self: start;
             image-rendering: auto;
             -ms-interpolation-mode: bicubic;
             object-fit: contain;
@@ -678,21 +682,32 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            .header .container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 1rem;
+            }
+
             .header-logo {
                 height: 95px;
                 max-width: none;
-                margin-left: -50px;
+                justify-self: center;
             }
 
-            .header .phone-button {
-                padding: 0.525rem 1.5rem;
-                font-size: 14px;
-                margin-right: 0.5rem;
+            .header-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.75rem;
+                align-items: center;
+                justify-self: center;
             }
 
+            .header .phone-button,
             .header .call-button {
+                width: 100%;
                 padding: 0.525rem 1.5rem;
                 font-size: 14px;
+                text-align: center;
             }
 
             .profile-hero-grid {
